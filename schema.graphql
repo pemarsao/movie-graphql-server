@@ -1,0 +1,19 @@
+type Movie {
+    id: ID!
+    link: String
+    title: String
+    rating: String
+    genres: [String]
+    description: String
+    yearLaunched: String
+    thumFileURL: String
+    videoFileURL: String
+    bannerFileURL: String
+}
+
+type Query {
+    movies: [Movie]
+    movie(id: ID!): Movie
+    featuredMovies: [Movie]
+    moviesByGenre(genre: String!, limit: Int): [Movie]
+}
