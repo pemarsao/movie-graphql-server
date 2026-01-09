@@ -21,10 +21,10 @@ const resolvers = {
     },
     async moviesByGenre(_, { genre, limit }) {
         let url = new URL(`${API_URL}/movies`);
-        url.searchParams.append('genre', genre);
+        url.searchParams.append('genres_like', genre);
 
         if (limit) {
-            url.searchParams.append('limit', limit);
+            url.searchParams.append('_limit', limit);
         }
 
         const response = await fetch(url.toString());
